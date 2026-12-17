@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumora – Photo &amp; PDF Studio</title>
+<meta name="claude:search" content="Lumora is a browser-based photo and PDF studio. Drop in a photo to upscale and brighten it with a before/after slider, inspect hidden file metadata such as GPS and content credentials, remove location and device data, resize and compress images, turn typed or scanned text into handwriting, or convert images to PDF, Word to PDF and PDF to Word. Dark glassmorphism look. Similar to an online image enhancer or EXIF viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Caveat:wght@500&family=Kalam&family=Patrick+Hand&family=Homemade+Apple&family=Reenie+Beanie&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<header>
+<div class="logo">Lumora</div>
+<nav><a href="#home" data-p="home">Home</a><a href="#enhance" data-p="enhance">Enhance</a><a href="#inspect" data-p="inspect">Inspect</a><a href="#clean" data-p="clean">Clean</a><a href="#resize" data-p="resize">Resize</a><a href="#handwrite" data-p="handwrite">Handwrite</a><a href="#convert" data-p="convert">Convert</a></nav>
+<button id="th" aria-label="Switch light or dark theme">🌓</button>
+</header>
+<main>
+
+<section id="home" class="pg on">
+<div class="hero">
+<div>
+<h1>Make every photo look its best.</h1>
+<p class="mut">Upscale and brighten photos, see what’s hidden inside your files, remove location data, and shrink sizes. Photos, PDFs and metadata are processed in your browser, so those files stay on your device.</p>
+<div class="row"><a class="btn" href="#enhance">Enhance a photo</a><a class="btn ghost" href="#inspect">Inspect a file</a></div>
+</div>
+<div class="demo" aria-hidden="true"><div class="sc dim"></div><div class="sc br"></div><div class="beam"></div></div>
+</div>
+<div class="grid">
+<a class="g" href="#enhance"><span>✨</span><b>Photo enhancer</b><p>2× or 3× upscale, brightness, color and sharpness with a before/after slider.</p></a>
+<a class="g" href="#inspect"><span>🔍</span><b>Metadata inspector</b><p>See camera, software, GPS and content credentials in photos and PDFs.</p></a>
+<a class="g" href="#clean"><span>🧼</span><b>Privacy cleaner</b><p>Remove GPS and device info from JPG and PNG. Clear author details from PDFs.</p></a>
+<a class="g" href="#resize"><span>📉</span><b>Resize and compress</b><p>Pick a size, format and quality, then compare file sizes.</p></a>
+<a class="g" href="#handwrite"><span>✍️</span><b>Handwriting studio</b><p>Read text from a photo or PDF and write it out as handwriting on ruled pages.</p></a>
+<a class="g" href="#convert"><span>🔄</span><b>File converter</b><p>Images to PDF, Word to PDF and PDF to Word, ready to download.</p></a>
+</div>
+</section>
+
+<section id="enhance" class="pg">
+<h2>Photo enhancer</h2>
+<p class="mut">Drop a photo and Lumora upscales it and lifts brightness, color and sharpness. Upscaling smooths pixels; it can’t add detail that was never captured.</p>
+<div class="g dz" id="dz1"><div class="ic">📷</div><b>Drop a photo here</b><span>or tap to browse · JPG, PNG, WebP</span></div>
+<div id="ew" hidden>
+<div class="cmp" id="cmp"><img id="eo" alt="Original photo"><canvas id="ec"></canvas><span class="tag l">Before</span><span class="tag r">After</span></div>
+<input type="range" id="cs" min="0" max="100" value="50" aria-label="Compare before and after">
+<div class="g"><div class="ctl" id="ectl"></div></div>
+<div class="row"><button class="btn" id="auto">✨ Auto-enhance</button><button class="btn ghost" id="rst">Reset</button><button class="btn" id="esv">Save PNG</button></div>
+<p class="mut" id="einfo"></p>
+</div>
+</section>
+
+<section id="inspect" class="pg">
+<h2>Metadata inspector</h2>
+<p class="mut">See what a photo or PDF carries before you share it: device, software, dates, GPS and content credentials.</p>
+<div class="g dz" id="dz2"><div class="ic">🔍</div><b>Drop a photo or PDF</b><span>or tap to browse</span></div>
+<div class="g" id="ir" hidden><div class="kv" id="ikv"></div></div>
+</section>
+
+<section id="clean" class="pg">
+<h2>Privacy cleaner</h2>
+<p class="mut">Removes GPS and device info (EXIF) from JPG and PNG without re-compressing, and clears author, title, subject and keywords from PDFs. Content credentials and software fields are left as they are.</p>
+<div class="g dz" id="dz3"><div class="ic">🧼</div><b>Drop a JPG, PNG or PDF</b><span>or tap to browse</span></div>
+<div class="g" id="cr" hidden><div class="kv" id="ckv"></div><div class="row"><button class="btn" id="csv">Save cleaned file</button></div></div>
+</section>
+
+<section id="resize" class="pg">
+<h2>Resize and compress</h2>
+<p class="mut">Shrink a photo to the size you need. Resizing creates a new file, so embedded metadata isn’t carried over.</p>
+<div class="g dz" id="dz4"><div class="ic">📉</div><b>Drop a photo here</b><span>or tap to browse · JPG, PNG, WebP</span></div>
+<div id="rw" hidden>
+<div class="g"><div class="ctl">
+<label>Longest side (px)<output id="orl"></output><input type="range" id="rl" min="160" max="4000" step="10"></label>
+<label>Quality<output id="orq">80</output><input type="range" id="rq" min="30" max="100" value="80"></label>
+<label>Format<select id="rf"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+</div></div>
+<div class="stats" id="rs"></div>
+<button class="btn" id="rsv">Save resized photo</button>
+</div>
+</section>
+
+<section id="handwrite" class="pg">
+<h2>Handwriting studio</h2>
+<p class="mut">Read text from a photo or PDF, or type it, and Lumora writes it out as handwriting on ruled paper with natural wobble.</p>
+<div class="g dz" id="dz5"><div class="ic">✍️</div><b>Drop a photo or PDF to read its text</b><span>or tap to browse · or just type below</span></div>
+<p class="mut small">Reading an image may send it to Claude to transcribe. Scanned PDFs are read the same way (first 3 pages).</p>
+<div class="g"><textarea id="ht" rows="8" aria-label="Text to write out">de Broglie Hypothesis:
+According to de Broglie, a wave is associated with every moving particle. Such a wave is called a matter wave, and the plane associated with the matter wave is called the de Broglie plane.
+
+Expression for de Broglie wavelength:
+According to Planck’s quantum theory, the energy of frequency v is given by E = hv. According to Einstein’s mass energy relation, E = mc². Equating the two gives lambda = h/mv, or lambda = h/p.</textarea>
+<div class="ctl" id="hctl"></div>
+<div class="row"><button class="btn" id="hgo">Write it out</button><button class="btn ghost" id="hpdf">Save PDF</button></div></div>
+<p class="mut small">Tap a page to save it as a PNG. It’s still a font, so only use it for work that’s really yours.</p>
+<div id="hpages"></div>
+</section>
+<section id="convert" class="pg">
+<h2>File converter</h2>
+<p class="mut">Make a PDF from images, turn Word into PDF, or PDF into Word. Conversion runs in your browser, then you save the result.</p>
+<div class="seg" id="seg"><button class="on" data-m="cm1">Images → PDF</button><button data-m="cm2">Word → PDF</button><button data-m="cm3">PDF → Word</button></div>
+<div class="cm" id="cm1">
+<div class="g dz" id="dz6"><div class="ic">🖼️</div><b>Select images</b><span>choose one or many · JPG, PNG, WebP</span></div>
+<div class="g" id="il" hidden><div id="ilist"></div>
+<div class="ctl"><label>Page size<select id="ps"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same size as each image</option></select></label>
+<label>Orientation<select id="po"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Landscape</option></select></label>
+<label>Margin<output id="opm">24</output><input type="range" id="pm" min="0" max="72" value="24"></label></div>
+<div class="row"><button class="btn" id="ipdf">Make PDF</button></div></div>
+</div>
+<div class="cm" id="cm2" hidden>
+<div class="g dz" id="dz7"><div class="ic">📄</div><b>Select a Word file</b><span>.docx only · text and headings are kept; images and styling aren’t</span></div>
+<div class="g" id="r2" hidden><div class="kv" id="k2"></div><div class="row"><button class="btn" id="s2">Save PDF</button></div></div>
+</div>
+<div class="cm" id="cm3" hidden>
+<div class="g dz" id="dz8"><div class="ic">📝</div><b>Select a PDF</b><span>text and headings are kept; layout and images aren’t. Scanned PDFs are read as images and may be sent to Claude.</span></div>
+<div class="g" id="r3" hidden><div class="kv" id="k3"></div><div class="row"><button class="btn" id="s3">Save Word file</button></div></div>
+</div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
